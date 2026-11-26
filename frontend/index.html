@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MediPoint — учебный веб-прототип записи на приём к врачу">
+  <title>MediPoint — Запись на приём</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="network-banner" id="network-banner" role="status" hidden>Нет подключения к серверу. Повторите попытку позже.</div>
+  <div class="global-loader" id="global-loader" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><span id="loading-label">Загрузка данных…</span></div>
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Боковая панель навигации">
+      <a class="brand" href="#home" data-go="home"><img src="images/logo.svg" alt="Логотип MediPoint"><strong>mediPoint</strong></a>
+      <div class="nav-label">ЛИЧНЫЙ КАБИНЕТ</div>
+      <nav class="side-nav" aria-label="Основная навигация">
+        <button class="nav-link active" data-page="home"><span>⌂</span>Главная</button>
+        <button class="nav-link" data-page="doctors"><span>✚</span>Специалисты</button>
+        <button class="nav-link" data-page="booking"><span>▦</span>Запись на приём</button>
+        <button class="nav-link" data-page="appointments"><span>✓</span>Мои записи</button>
+      </nav>
+      <div class="sidebar-foot">Пациент · Личный кабинет</div>
+    </aside>
+    <div class="main-shell">
+      <header class="mobile-header"><span class="mobile-time">9:41</span><div class="mobile-head-row"><button id="menu-open" class="icon-button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">☰</button><strong id="mobile-title">MediPoint</strong></div></header>
+      <main id="main-content">
+        <section class="page active" id="home" aria-labelledby="home-title">
+          <h1 id="home-title">Забота о здоровье начинается здесь</h1>
+          <p class="page-subtitle">Запишитесь к специалисту в удобное время</p>
+          <div class="hero"><h2>Ваше здоровье — наш приоритет</h2><p>Выберите врача, дату и время приёма за несколько шагов</p><button class="btn btn-green" data-go="doctors">Выбрать врача</button></div>
+          <h2 class="section-title">Популярные направления</h2>
+          <div class="specialties"><button class="specialty" data-specialty="Терапевт"><span class="symbol">✚</span><span><strong>Терапия</strong><small>Приём и консультация</small></span></button><button class="specialty" data-specialty="Кардиолог"><span class="symbol">♡</span><span><strong>Кардиология</strong><small>Приём и консультация</small></span></button><button class="specialty" data-specialty="Невролог"><span class="symbol">◎</span><span><strong>Неврология</strong><small>Приём и консультация</small></span></button></div>
+        </section>
+        <section class="page" id="doctors" aria-labelledby="doctors-title">
+          <h1 id="doctors-title">Наши специалисты</h1><p class="page-subtitle">Найдите подходящего врача и выберите время консультации</p>
+          <form id="search-form" class="search"><label class="sr-only" for="doctor-search">Поиск врача</label><input id="doctor-search" type="search" placeholder="⌕  Поиск врача или специализации"><button class="btn" type="submit">Найти</button></form>
+          <div id="doctor-list" class="doctor-grid"></div><p id="no-results" class="empty" hidden>Специалисты не найдены.</p><button type="button" id="retry-doctors" class="btn retry-btn" hidden>Повторить загрузку</button>
+        </section>
+        <section class="page" id="booking" aria-labelledby="booking-title">
+          <h1 id="booking-title">Запись на приём</h1><p class="page-subtitle">Заполните данные, чтобы оформить запись</p>
+          <div class="booking-layout"><form id="booking-form" class="form-card" novalidate><h2>Данные для записи</h2><label for="patient">Имя и фамилия</label><input id="patient" name="patient" placeholder="Введите ваше имя" autocomplete="name" required minlength="2"><label for="doctor">Специалист</label><select id="doctor" name="doctor" required><option value="">Выберите специалиста</option></select><label for="date">Дата приёма</label><input id="date" name="date" type="date" required><label for="time">Время</label><select id="time" name="time" required><option value="">Выберите время</option><option>09:00</option><option>10:30</option><option>12:00</option><option>14:00</option><option>16:30</option></select><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" placeholder="+7 777 123 45 67" autocomplete="tel" required><p id="form-error" class="error" role="alert" hidden></p><button class="btn submit" type="submit">Подтвердить запись</button></form><aside class="tips"><h2>Как проходит запись?</h2><p>1. Выберите специалиста</p><p>2. Укажите дату и время</p><p>3. Подтвердите запись</p></aside></div>
+        </section>
+        <section class="page" id="appointments" aria-labelledby="appointments-title"><div class="appointments-head"><div><h1 id="appointments-title">Мои записи</h1><p class="page-subtitle">Просматривайте свои предстоящие визиты</p></div><button class="btn new-appointment" data-go="booking">Новая запись</button></div><div id="appointment-list" class="appointment-list"></div><div id="empty-appointments" class="empty" hidden>Пока нет записей. <button class="text-button" data-go="booking">Записаться на приём</button></div><button type="button" id="retry-appointments" class="btn retry-btn" hidden>Повторить загрузку</button></section>
+      </main>
+      <footer class="footer">© MediPoint · Учебный прототип</footer>
+    </div>
+  </div>
+  <nav class="bottom-nav" aria-label="Мобильная навигация"><button class="bottom-link active" data-page="home"><span>⌂</span>Главная</button><button class="bottom-link" data-page="doctors"><span>✚</span>Врачи</button><button class="bottom-link" data-page="booking"><span>▦</span>Запись</button><button class="bottom-link" data-page="appointments"><span>✓</span>Мои</button></nav>
+  <div class="menu-backdrop" id="menu-backdrop" hidden></div><aside class="mobile-drawer" id="mobile-menu" aria-label="Мобильное меню" aria-hidden="true"><div class="drawer-heading"><strong>MediPoint</strong><button class="icon-button" id="menu-close" aria-label="Закрыть меню">×</button></div><nav class="drawer-nav"><button data-page="home">Главная</button><button data-page="doctors">Специалисты</button><button data-page="booking">Запись на приём</button><button data-page="appointments">Мои записи</button></nav></aside>
+  <div id="modal-backdrop" class="modal-backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close" aria-label="Закрыть окно">×</button><div class="modal-icon">✓</div><h2 id="modal-title">Запись подтверждена</h2><p id="modal-message"></p><button class="btn" id="modal-action">Посмотреть мои записи</button></section></div>
+</body>
+</html>
