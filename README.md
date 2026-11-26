@@ -1,4 +1,4 @@
-# MediPoint — Лабораторная работа №4
+# MediPoint - Лабораторная работа №4
 
 Продолжение лабораторных работ №1–3 по дисциплине «Проектирование и разработка Web-приложений». Клиент: HTML5, CSS3, JavaScript (Fetch API, async/await). Сервер: Python, FastAPI, SQLAlchemy. База данных: SQLite локально, PostgreSQL на хостинге.
 
